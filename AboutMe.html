@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jhon Ronald — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+ 
+  :root{
+    --ember:#E8A33D;
+    --ember-dim:#C97F1E;
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+    --radius:14px;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+
+  html[data-theme="dark"]{
+    --bg:#0E1013;
+    --bg-2:#171A1F;
+    --bg-3:#1E2128;
+    --text:#ECE9E2;
+    --text-muted:#9CA0A8;
+    --line:rgba(255,255,255,0.09);
+    --line-strong:rgba(255,255,255,0.16);
+    --shadow:0 20px 60px rgba(0,0,0,0.45);
+  }
+
+  html[data-theme="light"]{
+    --bg:#F6F3EC;
+    --bg-2:#EFEAE0;
+    --bg-3:#E7E1D3;
+    --text:#1B1C1F;
+    --text-muted:#6B6A63;
+    --line:rgba(0,0,0,0.09);
+    --line-strong:rgba(0,0,0,0.16);
+    --shadow:0 20px 60px rgba(0,0,0,0.10);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    line-height:1.6;
+    transition:background .4s var(--ease), color .4s var(--ease);
+    overflow-x:hidden;
+  }
+
+  a{color:inherit;}
+  ::selection{background:var(--ember); color:#0E1013;}
+
+  .wrap{
+    max-width:960px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ===================== NAV ===================== */
+  header.nav{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:50;
+    backdrop-filter:blur(10px);
+    background:color-mix(in srgb, var(--bg) 78%, transparent);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:960px;
+    margin:0 auto;
+    padding:18px 32px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .nav-mark{
+    font-family:var(--font-mono);
+    font-size:13px;
+    letter-spacing:0.06em;
+    color:var(--text-muted);
+  }
+  .nav-mark strong{ color:var(--text); font-weight:500; }
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:28px;
+    font-family:var(--font-mono);
+    font-size:13px;
+    letter-spacing:0.02em;
+  }
+  .nav-links a{
+    text-decoration:none;
+    color:var(--text-muted);
+    transition:color .25s var(--ease);
+  }
+  .nav-links a:hover{ color:var(--ember); }
+
+  .theme-toggle{
+    width:46px; height:26px;
+    border-radius:20px;
+    border:1px solid var(--line-strong);
+    background:var(--bg-2);
+    position:relative;
+    cursor:pointer;
+    flex-shrink:0;
+  }
+  .theme-toggle::after{
+    content:'';
+    position:absolute;
+    top:2px; left:2px;
+    width:20px; height:20px;
+    border-radius:50%;
+    background:var(--ember);
+    transition:transform .35s var(--ease);
+  }
+  html[data-theme="light"] .theme-toggle::after{
+    transform:translateX(20px);
+  }
+  .theme-toggle:focus-visible, a:focus-visible, button:focus-visible{
+    outline:2px solid var(--ember);
+    outline-offset:3px;
+  }
+
+  /* ===================== HERO ===================== */
+  .hero{
+    padding:168px 0 120px;
+    position:relative;
+  }
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--ember);
+    letter-spacing:0.08em;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:7px; height:7px;
+    border-radius:50%;
+    background:var(--ember);
+    box-shadow:0 0 0 4px color-mix(in srgb, var(--ember) 22%, transparent);
+  }
+  h1.name{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(48px, 9vw, 92px);
+    line-height:0.98;
+    letter-spacing:-0.02em;
+    margin-bottom:22px;
+  }
+  .hero-sub{
+    font-family:var(--font-display);
+    font-size:clamp(18px,2.4vw,24px);
+    color:var(--text-muted);
+    max-width:520px;
+    margin-bottom:28px;
+    font-weight:500;
+  }
+  .hero-body{
+    max-width:560px;
+    color:var(--text-muted);
+    font-size:16px;
+    margin-bottom:40px;
+  }
+  .hero-stats{
+    display:flex;
+    gap:36px;
+    flex-wrap:wrap;
+  }
+  .stat .num{
+    font-family:var(--font-mono);
+    font-size:22px;
+    color:var(--ember);
+  }
+  .stat .lab{
+    font-size:12px;
+    color:var(--text-muted);
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    margin-top:2px;
+  }
+
+  section{ padding:96px 0; border-top:1px solid var(--line); }
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin-bottom:48px;
+    gap:20px;
+  }
+  .section-title{
+    font-family:var(--font-display);
+    font-weight:600;
+    font-size:clamp(28px,4vw,38px);
+    letter-spacing:-0.01em;
+  }
+  .section-tag{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--text-muted);
+    white-space:nowrap;
+  }
+
+  /* ===================== ABOUT ===================== */
+  .about-card{
+    background:var(--bg-2);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:40px;
+    font-size:17px;
+    color:var(--text);
+    max-width:680px;
+  }
+  .about-card p + p{ margin-top:16px; color:var(--text-muted); }
+
+  /* ===================== JOURNEY / SIGNATURE PATH ===================== */
+  .journey{ position:relative; }
+  .path-wrap{
+    position:relative;
+    padding-left:56px;
+  }
+  svg.path-line{
+    position:absolute;
+    left:0; top:0;
+    height:100%;
+    width:56px;
+    overflow:visible;
+  }
+  svg.path-line path{
+    fill:none;
+    stroke:var(--line-strong);
+    stroke-width:2;
+  }
+  svg.path-line path.progress{
+    stroke:var(--ember);
+    stroke-dasharray:1400;
+    stroke-dashoffset:1400;
+    transition:stroke-dashoffset .1s linear;
+  }
+  .milestone{
+    position:relative;
+    padding:0 0 64px 24px;
+  }
+  .milestone:last-child{ padding-bottom:8px; }
+  .milestone .dot{
+    position:absolute;
+    left:-56px;
+    top:4px;
+    width:14px; height:14px;
+    border-radius:50%;
+    background:var(--bg);
+    border:2px solid var(--line-strong);
+    transition:border-color .4s var(--ease), background .4s var(--ease), box-shadow .4s var(--ease);
+  }
+  .milestone.in-view .dot{
+    border-color:var(--ember);
+    background:var(--ember);
+    box-shadow:0 0 0 5px color-mix(in srgb, var(--ember) 18%, transparent);
+  }
+  .milestone .tag{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--ember);
+    letter-spacing:0.06em;
+    margin-bottom:8px;
+    display:block;
+  }
+  .milestone h3{
+    font-family:var(--font-display);
+    font-size:22px;
+    font-weight:600;
+    margin-bottom:10px;
+  }
+  .milestone p{ color:var(--text-muted); max-width:520px; font-size:15.5px; }
+
+  /* ===================== SKILLS ===================== */
+  .chips{ display:flex; flex-wrap:wrap; gap:12px; }
+  .chip{
+    font-family:var(--font-mono);
+    font-size:13px;
+    padding:10px 16px;
+    border-radius:999px;
+    border:1px solid var(--line-strong);
+    background:var(--bg-2);
+    color:var(--text);
+    transition:transform .25s var(--ease), border-color .25s var(--ease), color .25s var(--ease);
+  }
+  .chip:hover{
+    border-color:var(--ember);
+    color:var(--ember);
+    transform:translateY(-2px);
+  }
+
+  /* ===================== CONTACT / FOOTER ===================== */
+  footer{
+    padding:96px 0 64px;
+    border-top:1px solid var(--line);
+  }
+  .contact-title{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:clamp(32px,6vw,56px);
+    letter-spacing:-0.02em;
+    margin-bottom:18px;
+  }
+  .contact-sub{ color:var(--text-muted); max-width:480px; margin-bottom:36px; }
+  .contact-links{
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+    margin-bottom:64px;
+  }
+  .contact-links a{
+    text-decoration:none;
+    font-family:var(--font-mono);
+    font-size:14px;
+    padding:14px 22px;
+    border:1px solid var(--line-strong);
+    border-radius:10px;
+    transition:background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
+  }
+  .contact-links a.primary{
+    background:var(--ember);
+    color:#0E1013;
+    border-color:var(--ember);
+    font-weight:500;
+  }
+  .contact-links a.primary:hover{ background:var(--ember-dim); border-color:var(--ember-dim); }
+  .contact-links a:not(.primary):hover{ border-color:var(--ember); color:var(--ember); }
+
+  .foot-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--text-muted);
+  }
+
+  @media (max-width:640px){
+    .wrap{ padding:0 20px; }
+    .nav-inner{ padding:16px 20px; }
+    .hero{ padding:140px 0 80px; }
+    section{ padding:72px 0; }
+    .about-card{ padding:28px; }
+    .path-wrap{ padding-left:44px; }
+    svg.path-line{ width:44px; }
+    .milestone .dot{ left:-44px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-mark"><strong>Jhon Ronald</strong> · BSIT</div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#journey">Journey</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle light and dark theme"></button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" style="border-top:none; padding-top:168px;">
+    <div class="eyebrow">BSIT STUDENT · 20 YEARS OLD</div>
+    <h1 class="name">Jhon Ronald</h1>
+    <p class="hero-sub">Still figuring it out, still showing up.</p>
+    <p class="hero-body">
+      College hasn't been a straight line for me — more like a path I'm still
+      drawing as I walk it. I'm a BSIT student getting through it one deadline,
+      one all-nighter, and one small win at a time. This is a short, honest
+      introduction to where I'm at right now.
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="num">20</div>
+        <div class="lab">Years Old</div>
+      </div>
+      <div class="stat">
+        <div class="num">BSIT</div>
+        <div class="lab">Course</div>
+      </div>
+      <div class="stat">
+        <div class="num">01</div>
+        <div class="lab">Work in Progress</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="section-head">
+      <h2 class="section-title">A quick intro</h2>
+      <span class="section-tag">// 000_about</span>
+    </div>
+    <div class="about-card">
+      <p>
+        I'm an Information Technology student navigating college the way most
+        of us do through trial, error, and a lot of persistence. It hasn't
+        always been easy, but I've kept showing up, kept learning, and kept
+        pushing forward.
+      </p>
+      <p>
+        I don't have everything figured out yet, and I think that's okay.
+        This page is a small, growing record of that proof that surviving
+        and improving can happen at the same time.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ JOURNEY (signature element) ============ -->
+  <section id="journey" class="journey">
+    <div class="section-head">
+      <h2 class="section-title">The journey so far</h2>
+      <span class="section-tag">// 001_timeline</span>
+    </div>
+
+    <div class="path-wrap">
+      <svg class="path-line" viewBox="0 0 56 700" preserveAspectRatio="none">
+        <path d="M 28 0 L 28 700"></path>
+        <path class="progress" id="progressPath" d="M 28 0 L 28 700"></path>
+      </svg>
+
+      <div class="milestone" data-milestone>
+        <span class="dot"></span>
+        <span class="tag">YEAR 1</span>
+        <h3>Starting out</h3>
+        <p>
+          New environment, new pace, new pressure. Learning how to actually
+          study, manage time, and adjust to college life from scratch.
+        </p>
+      </div>
+
+      <div class="milestone" data-milestone>
+        <span class="dot"></span>
+        <span class="tag">THE HARD STRETCH</span>
+        <h3>Getting tested</h3>
+        <p>
+          Setbacks, doubts, and moments where quitting felt easier than
+          continuing. I stayed anyway — one step, one term at a time.
+        </p>
+      </div>
+
+      <div class="milestone" data-milestone>
+        <span class="dot"></span>
+        <span class="tag">ALONG THE WAY</span>
+        <h3>Learning to build, learning to cope</h3>
+        <p>
+          Picking up IT skills while also figuring out how to manage
+          everything else life was throwing in at the same time.
+        </p>
+      </div>
+
+      <div class="milestone" data-milestone>
+        <span class="dot"></span>
+        <span class="tag">RIGHT NOW</span>
+        <h3>Still in it</h3>
+        <p>
+          Still a student, still learning, still moving forward — this page
+          included.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section id="skills">
+    <div class="section-head">
+      <h2 class="section-title">What I'm building on</h2>
+      <span class="section-tag">// 002_skills</span>
+    </div>
+    <div class="chips">
+      <span class="chip">Programming Basics</span>
+      <span class="chip">Problem Solving</span>
+      <span class="chip">Adaptability</span>
+      <span class="chip">Time Management</span>
+      <span class="chip">Teamwork</span>
+      <span class="chip">Persistence</span>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2 class="contact-title">Let's connect.</h2>
+    <p class="contact-sub">
+      Open to opportunities, collaborations, or just a conversation.
+      Reach out through any of these.
+    </p>
+    <div class="contact-links">
+      <a class="primary" href="mailto:your.email@example.com">Email Me</a>
+      <a href="#">GitHub</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">Facebook</a>
+    </div>
+    <div class="foot-bottom">
+      <span>Jhon Ronald — BSIT Student</span>
+      <span id="year"></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---- Theme toggle ----
+  const root = document.documentElement;
+  const toggle = document.getElementById('themeToggle');
+  const stored = null; // no localStorage in this environment; defaults to dark each load
+  toggle.addEventListener('click', () => {
+    const current = root.getAttribute('data-theme');
+    root.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+  });
+
+  // ---- Footer year ----
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ---- Journey progress line + milestone reveal ----
+  const progressPath = document.getElementById('progressPath');
+  const pathLength = progressPath.getTotalLength();
+  progressPath.style.strokeDasharray = pathLength;
+  progressPath.style.strokeDashoffset = pathLength;
+
+  const pathWrap = document.querySelector('.path-wrap');
+  const milestones = document.querySelectorAll('[data-milestone]');
+
+  function updateProgress(){
+    const rect = pathWrap.getBoundingClientRect();
+    const viewportH = window.innerHeight;
+    const total = rect.height;
+    const scrolled = Math.min(Math.max(viewportH * 0.75 - rect.top, 0), total);
+    const ratio = total > 0 ? scrolled / total : 0;
+    progressPath.style.strokeDashoffset = pathLength - (pathLength * ratio);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('in-view');
+    });
+  }, { threshold: 0.4 });
+
+  milestones.forEach(m => observer.observe(m));
+
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+</script>
+
+</body>
+</html>
